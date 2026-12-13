@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-docker-website
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: k8s-docker-website
+  template:
+    metadata:
+      labels:
+        app: k8s-docker-website
+    spec:
+      containers:
+        - name: website
+          image: jenkins-docker-website
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
